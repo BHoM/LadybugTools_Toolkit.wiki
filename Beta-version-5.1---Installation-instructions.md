@@ -2,10 +2,12 @@ The LadybugTools Toolkit has recently been expanded to include some methods to a
 
 While this toolkit continues to be developed, some additional steps are required for users who wish to try out the LadyBugTools Toolkit with Beta 5.1. In future versions, these steps will be automated, but for now these steps must be followed as set out below. 
 
-1) Download or save a copy of [LadybugTools_Toolkit.json](https://github.com/BHoM/LadybugTools_Toolkit/blob/main/LadybugTools_Engine/Python/LadybugTools_Toolkit.json)
-2) Download or save a copy of [Python_Toolkit.json](https://github.com/BHoM/Python_Toolkit/blob/main/Python_Engine/Python/Python_Toolkit.json)
+1) Download or save a copy of [LadybugTools_Toolkit.json] *(https://github.com/BHoM/LadybugTools_Toolkit/blob/main/LadybugTools_Engine/Python/LadybugTools_Toolkit.json)
+2) Download or save a copy of [Python_Toolkit.json](https://github.com/BHoM/Python_Toolkit/blob/main/Python_Engine/Python/Python_Toolkit.json) *
 3) Locate this folder on your computer: `C:\ProgramData\BHoM\Settings\Python`. (If the path does not exist, then create additional folders until it does.)
 4) Save LadybugTools_Toolkit.json and Python_Toolkit.json in this folder. 
+
+* If you can't see a download button in these links, then just copy the file contents to the clipboard, and save as a json file in a text editor on your computer. 
 
 In the end, you should have:
 
