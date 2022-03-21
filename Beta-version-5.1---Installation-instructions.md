@@ -22,7 +22,7 @@ To test if this has worked correctly, run the `InstallLadybugToolsPythonEnvironm
 
 1) Locate this folder on your computer: `C:\ProgramData\BHoM\Extensions\PythonCode\LadybugTools_Toolkit`. (If the path does not exist, then create additional folders until it does.)
 2) Download the following ZIP folder and extract to the above folder:
-[LadybugTools_Toolkit.zip](https://github.com/BHoM/LadybugTools_Toolkit/files/8317158/LadybugTools_Toolkit.zip)g
+[LadybugTools_Toolkit.zip](https://github.com/BHoM/LadybugTools_Toolkit/files/8317158/LadybugTools_Toolkit.zip)
 
 In the end, you should have: 
 
