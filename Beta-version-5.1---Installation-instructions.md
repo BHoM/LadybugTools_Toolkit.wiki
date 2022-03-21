@@ -7,7 +7,7 @@ While this toolkit continues to be developed, some additional steps are required
 3) Locate this folder on your computer: `C:\ProgramData\BHoM\Settings\Python`. (If the path does not exist, then create additional folders until it does.)
 4) Save LadybugTools_Toolkit.json and Python_Toolkit.json in this folder. 
 
-* If you can't see a download button in these links, then just copy the file contents to the clipboard, and save as a json file in a text editor on your computer. 
+\* If you can't see a download button in these links, then just copy the file contents to the clipboard, and save as a json file in a text editor on your computer. 
 
 In the end, you should have:
 
