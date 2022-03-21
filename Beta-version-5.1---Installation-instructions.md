@@ -2,6 +2,10 @@ The LadybugTools Toolkit has recently been expanded to include some methods to a
 
 While this toolkit continues to be developed, some additional steps are required for users who wish to try out the LadyBugTools Toolkit with Beta 5.1. In future versions, these steps will be automated, but for now these steps must be followed as set out below. 
 
+Ensure you complete both Part A and Part B below. 
+
+### Part A: Settings files ###
+
 1) Locate this folder on your computer: `C:\ProgramData\BHoM\Settings\Python`. (If the path does not exist, then create additional folders until it does.)
 2) Download or save a copy of [LadybugTools_Toolkit.json](https://github.com/BHoM/LadybugTools_Toolkit/blob/main/LadybugTools_Engine/Python/LadybugTools_Toolkit.json) to `C:\ProgramData\BHoM\Settings\Python` *
 3) Download or save a copy of [Python_Toolkit.json](https://github.com/BHoM/Python_Toolkit/blob/main/Python_Engine/Python/Python_Toolkit.json) to `C:\ProgramData\BHoM\Settings\Python` *
@@ -14,11 +18,23 @@ In the end, you should have:
 
 To test if this has worked correctly, run the `InstallLadybugToolsPythonEnvironment` method with `run = true`.
 
+### Part B: Python files ###
+
+1) Locate this folder on your computer: `C:\ProgramData\BHoM\Extensions\PythonCode\LadybugTools_Toolkit`. (If the path does not exist, then create additional folders until it does.)
+2) Download the following ZIP folder and extract to the above folder:
+[LadybugTools_Toolkit.zip](https://github.com/BHoM/LadybugTools_Toolkit/files/8317158/LadybugTools_Toolkit.zip)g
+
+In the end, you should have: 
+
+![image](https://user-images.githubusercontent.com/84443868/159304271-be9b9ca5-997b-4b79-87cf-e4764857ed7d.png)
+
+To test if this has worked correctly, set up the environment if required using `InstallLadybugToolsPythonEnvironment`. Then try to convert an epw file with the `EPWtoCSV` method.
+
 ### Q&A ###
 
-*I already have one or both of these files in this location*
+*I already have one or some of these files in these locations*
 
-It is advised to use the .json files linked in this article, rather than any other files you may have in this location. However, it is advised to make a backup of any pre-existing files, saved to a different location. 
+It is advised to use the files linked in this article, rather than any other files you may have in these locations. However, it is advised to make a backup of any pre-existing files, saved to a different location. 
 
 *I am planning to reinstall the 5.1 beta, will this affect these files?*
 
