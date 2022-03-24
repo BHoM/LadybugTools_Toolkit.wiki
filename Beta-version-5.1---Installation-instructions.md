@@ -7,8 +7,8 @@ Ensure you complete both Part A and Part B below.
 ### Part A: Settings files ###
 
 1) Locate this folder on your computer: `C:\ProgramData\BHoM\Settings\Python`. (If the path does not exist, then create additional folders until it does.)
-2) Download or save a copy of [LadybugTools_Toolkit.json](https://github.com/BHoM/LadybugTools_Toolkit/blob/main/LadybugTools_Engine/Python/LadybugTools_Toolkit.json) to `C:\ProgramData\BHoM\Settings\Python` *
-3) Download or save a copy of [Python_Toolkit.json](https://github.com/BHoM/Python_Toolkit/blob/main/Python_Engine/Python/Python_Toolkit.json) to `C:\ProgramData\BHoM\Settings\Python` *
+2) Download or save a copy of [LadybugTools_Toolkit.json](https://github.com/BHoM/LadybugTools_Toolkit/blob/v5.1.%CE%B2.0/LadybugTools_Engine/Python/LadybugTools_Toolkit.json) to `C:\ProgramData\BHoM\Settings\Python` *
+3) Download or save a copy of [Python_Toolkit.json](https://github.com/BHoM/Python_Toolkit/blob/v5.1.%CE%B2.0/Python_Engine/Python/Python_Toolkit.json) to `C:\ProgramData\BHoM\Settings\Python` *
 
 \* If you can't see a download button in these links, then just copy the file contents to the clipboard, and save as a json file in a text editor to the location in step 1.
 
