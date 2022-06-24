@@ -1,4 +1,4 @@
-_As of 24 June 2022, we now advise using the 5.2 installer, which negates the need for this process._
+_As of 24 June 2022, we now advise using the 5.2 installer (or later), which negates the need for this process._
 
 The LadybugTools Toolkit has recently been expanded to include some methods to access Ladybug Tools from within the BHoM. This includes the ability to set up a Python environment with a single command, and then access Ladybug functionality directly from BHoM methods. 
 
