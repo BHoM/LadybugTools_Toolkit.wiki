@@ -14,3 +14,13 @@ In your BHoM UI of choice, run the following method:
 >>> BH.Engine.LadybugTools.Compute.InstallPythonEnv_LBT
 ```
 Running this method will, if necessary, install the base BHoM Python environment. Once the base has been installed, then it will be used as the basis from which a new virtual Python environment is created, mirroring the Python environment provided by Pollination - but with the addition of the code available here.
+
+# Beta 6.0 known issue
+There is a known issue with the Beta 6.0 release that may prevent some LadybugTools_Toolkit components from working correctly. 
+
+If you are having problems on upgrade, please try the following:
+1. Ensure that Excel, Revit and Rhino are closed
+2. Delete this folder and all of its contents: `C:\ProgramData\BHoM\Extensions\PythonEnvironments`
+3. From your BHoM interface of choice, run the `InstallPythonEnv_LBT` method as above to reinstall the environment. 
+
+This known issue is scheduled to be resolved in the 6.1 beta release. 
