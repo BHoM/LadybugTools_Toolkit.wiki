@@ -1,0 +1,60 @@
+This page is a WIP of plot types and examples. 
+
+Python files related to plots are available under C:\ProgramData\BHoM\Extensions\PythonCode\LadybugTools_Toolkit\src\ladybugtools_toolkit\plot
+
+## Getting started
+
+A useful workflow is to create a Jupyter notebook, using the BHoM LadybugTools_Toolkit environment. The code below sets up some simulation results we can use to create some plots below. 
+
+```
+from ladybugtools_toolkit.external_comfort.typology import Typologies, Typology, Shelter
+from ladybugtools_toolkit.external_comfort.simulate import SimulationResult
+from ladybugtools_toolkit.external_comfort.material import Materials
+from ladybugtools_toolkit.external_comfort.external_comfort import ExternalComfort
+from ladybugtools_toolkit.external_comfort.typology import Typologies
+
+epw_path = r"C:\Users\jramsden\Downloads\NIC.epw"
+
+typologies = [
+    Typologies.OPENFIELD.value,
+    Typologies.SKY_SHELTER.value
+]
+
+sr_conc = SimulationResult(epw_path, Materials.CONCRETE_PAVEMENT.value, Materials.METAL_REFLECTIVE.value)
+if not sr_conc.is_run():
+    sr_conc.run()
+
+comparison_comforts = []
+for typology in typologies:
+    comparison_comforts.append(ExternalComfort(sr_conc, typology))
+```
+
+## utci_comfort_band_comparison.py
+![download](https://user-images.githubusercontent.com/84443868/208896167-66118f2c-6412-4eb0-a5c7-718e84c17656.png)
+```
+from ladybugtools_toolkit.plot.utci_comfort_band_comparison import utci_comfort_band_comparison
+from ladybug.analysisperiod import AnalysisPeriod
+
+ap = AnalysisPeriod()
+utcis = [u.universal_thermal_climate_index for u in comparison_comforts]
+
+a = utci_comfort_band_comparison(utcis, ap)
+```
+
+## utci_distance_to_comfortable.py
+![download](https://user-images.githubusercontent.com/84443868/208897023-721b61dd-51c7-4700-a79e-5a38e38afd6a.png)
+```
+from ladybugtools_toolkit.plot.utci_distance_to_comfortable import utci_distance_to_comfortable
+
+a = utci_distance_to_comfortable(comparison_comforts[0].universal_thermal_climate_index)
+```
+
+## utci_pie.py
+![download](https://user-images.githubusercontent.com/84443868/208898704-bfa38478-4b14-4d45-805a-4f4f6db47be1.png)
+```
+from ladybugtools_toolkit.plot.utci_pie import utci_pie
+
+a = utci_pie(comparison_comforts[0].universal_thermal_climate_index)
+```
+
+
