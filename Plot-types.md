@@ -51,6 +51,13 @@ utcis = [u.universal_thermal_climate_index for u in comparison_comforts]
 a = utci_comparison_diurnal(utcis)
 ```
 
+## utci_heatmap_difference.py
+![download](https://user-images.githubusercontent.com/84443868/209175026-d3ced157-da91-4efc-b649-b1a7e0f1076e.png)
+```
+from ladybugtools_toolkit.plot.utci_heatmap_difference import utci_heatmap_difference
+
+a = utci_heatmap_difference(comparison_comforts[0].universal_thermal_climate_index, comparison_comforts[1].universal_thermal_climate_index)
+```
 
 ## utci_distance_to_comfortable.py
 ![download](https://user-images.githubusercontent.com/84443868/208897023-721b61dd-51c7-4700-a79e-5a38e38afd6a.png)
