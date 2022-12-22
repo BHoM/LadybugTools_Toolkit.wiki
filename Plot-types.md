@@ -67,6 +67,15 @@ from ladybugtools_toolkit.plot.utci_distance_to_comfortable import utci_distance
 a = utci_distance_to_comfortable(comparison_comforts[0].universal_thermal_climate_index)
 ```
 
+## utci_heatmap.py
+![download](https://user-images.githubusercontent.com/84443868/209180250-3fd57e4a-4d52-4f29-aaaf-f0c894473690.png)
+```
+from ladybugtools_toolkit.plot.utci_heatmap import utci_heatmap
+
+a = utci_heatmap(comparison_comforts[0].universal_thermal_climate_index)
+```
+
+
 ## utci_pie.py
 ![download](https://user-images.githubusercontent.com/84443868/208898704-bfa38478-4b14-4d45-805a-4f4f6db47be1.png)
 ```
