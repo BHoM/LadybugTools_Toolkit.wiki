@@ -83,5 +83,12 @@ from ladybugtools_toolkit.plot.utci_pie import utci_pie
 
 a = utci_pie(comparison_comforts[0].universal_thermal_climate_index)
 ```
+## week_profile.py
+![download](https://user-images.githubusercontent.com/84443868/210841097-a5915c34-ec36-4683-a722-ea1c836228c6.png)
+```
+from ladybugtools_toolkit.plot.week_profile import week_profile
+from ladybugtools_toolkit.ladybug_extension.datacollection import to_series
 
+wp = week_profile(to_series(ec.universal_thermal_climate_index))
+```
 
