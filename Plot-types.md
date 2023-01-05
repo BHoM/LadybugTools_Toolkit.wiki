@@ -11,7 +11,6 @@ from ladybugtools_toolkit.external_comfort.typology import Typologies, Typology,
 from ladybugtools_toolkit.external_comfort.simulate import SimulationResult
 from ladybugtools_toolkit.external_comfort.material import Materials
 from ladybugtools_toolkit.external_comfort.external_comfort import ExternalComfort
-from ladybugtools_toolkit.external_comfort.typology import Typologies
 
 epw_path = r"C:\Users\jramsden\Downloads\NIC.epw"
 
