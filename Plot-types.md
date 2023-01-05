@@ -104,3 +104,16 @@ plot = wind_speed_direction_frequency(
     epw.wind_direction
 )
 ```
+## windrose_py
+![download](https://user-images.githubusercontent.com/84443868/210842731-6403c30a-a361-404a-89af-0a3fb1a75865.png)
+```
+from ladybugtools_toolkit.plot.windrose import windrose
+from ladybug.epw import EPW
+
+epw = EPW(epw_path)
+
+plot = windrose(
+    epw,
+    epw.wind_speed
+)
+```
