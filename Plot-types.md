@@ -91,4 +91,16 @@ from ladybugtools_toolkit.ladybug_extension.datacollection import to_series
 
 wp = week_profile(to_series(ec.universal_thermal_climate_index))
 ```
+## wind_speed_direction_frequency.py
+![download](https://user-images.githubusercontent.com/84443868/210842144-73bcce02-782e-417e-8df0-57c95a388384.png)
+```
+from ladybugtools_toolkit.plot.wind_speed_direction_frequency import wind_speed_direction_frequency
+from ladybug.epw import EPW
 
+epw = EPW(epw_path)
+
+plot = wind_speed_direction_frequency(
+    epw.wind_speed,
+    epw.wind_direction
+)
+```
