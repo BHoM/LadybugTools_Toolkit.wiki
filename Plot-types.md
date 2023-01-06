@@ -13,7 +13,7 @@ from ladybugtools_toolkit.external_comfort.material import Materials
 from ladybugtools_toolkit.external_comfort.external_comfort import ExternalComfort
 
 # Add a path to an epw file here
-epw_path = r"C:\Users\jramsden\Downloads\NIC.epw"
+epw_path = r"C:\Users\jramsden\Downloads\weather_file.epw"
 
 typologies = [
     Typologies.OPENFIELD.value,
