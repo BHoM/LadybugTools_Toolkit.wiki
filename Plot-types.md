@@ -56,7 +56,7 @@ from ladybug.analysisperiod import AnalysisPeriod
 ap = AnalysisPeriod()
 utcis = [u.universal_thermal_climate_index for u in comparison_comforts]
 
-a = utci_comfort_band_comparison(utcis, ap)
+plot = utci_comfort_band_comparison(utcis, ap)
 ```
 
 ## utci_comparison_diurnal.py
@@ -66,7 +66,7 @@ from ladybugtools_toolkit.plot.utci_comparison_diurnal import utci_comparison_di
 
 utcis = [u.universal_thermal_climate_index for u in comparison_comforts]
 
-a = utci_comparison_diurnal(utcis)
+plot = utci_comparison_diurnal(utcis)
 ```
 
 ## utci_heatmap_difference.py
@@ -74,7 +74,7 @@ a = utci_comparison_diurnal(utcis)
 ```
 from ladybugtools_toolkit.plot.utci_heatmap_difference import utci_heatmap_difference
 
-a = utci_heatmap_difference(comparison_comforts[0].universal_thermal_climate_index, comparison_comforts[1].universal_thermal_climate_index)
+plot = utci_heatmap_difference(comparison_comforts[0].universal_thermal_climate_index, comparison_comforts[1].universal_thermal_climate_index)
 ```
 
 ## utci_distance_to_comfortable.py
@@ -82,7 +82,7 @@ a = utci_heatmap_difference(comparison_comforts[0].universal_thermal_climate_ind
 ```
 from ladybugtools_toolkit.plot.utci_distance_to_comfortable import utci_distance_to_comfortable
 
-a = utci_distance_to_comfortable(comparison_comforts[0].universal_thermal_climate_index)
+plot = utci_distance_to_comfortable(comparison_comforts[0].universal_thermal_climate_index)
 ```
 
 ## utci_heatmap.py
@@ -90,7 +90,7 @@ a = utci_distance_to_comfortable(comparison_comforts[0].universal_thermal_climat
 ```
 from ladybugtools_toolkit.plot.utci_heatmap import utci_heatmap
 
-a = utci_heatmap(comparison_comforts[0].universal_thermal_climate_index)
+plot = utci_heatmap(comparison_comforts[0].universal_thermal_climate_index)
 ```
 
 
@@ -99,7 +99,7 @@ a = utci_heatmap(comparison_comforts[0].universal_thermal_climate_index)
 ```
 from ladybugtools_toolkit.plot.utci_pie import utci_pie
 
-a = utci_pie(comparison_comforts[0].universal_thermal_climate_index)
+plot = utci_pie(comparison_comforts[0].universal_thermal_climate_index)
 ```
 ## week_profile.py
 ![download](https://user-images.githubusercontent.com/84443868/210841097-a5915c34-ec36-4683-a722-ea1c836228c6.png)
@@ -107,7 +107,7 @@ a = utci_pie(comparison_comforts[0].universal_thermal_climate_index)
 from ladybugtools_toolkit.plot.week_profile import week_profile
 from ladybugtools_toolkit.ladybug_extension.datacollection import to_series
 
-wp = week_profile(to_series(ec.universal_thermal_climate_index))
+plot = week_profile(to_series(ec.universal_thermal_climate_index))
 ```
 ## wind_speed_direction_frequency.py
 ![download](https://user-images.githubusercontent.com/84443868/210842144-73bcce02-782e-417e-8df0-57c95a388384.png)
