@@ -38,6 +38,14 @@ from ladybugtools_toolkit.ladybug_extension.datacollection import to_series
 plot = timeseries_diurnal(to_series(ec.universal_thermal_climate_index))
 ```
 
+## timeseries_heatmap.py
+![download](https://user-images.githubusercontent.com/84443868/211319237-0813ae1e-0333-41b4-b9b1-598857addb6d.png)
+```
+from ladybugtools_toolkit.plot.timeseries_heatmap import timeseries_heatmap
+from ladybugtools_toolkit.ladybug_extension.datacollection import to_series
+
+plot = timeseries_heatmap(to_series(ec.universal_thermal_climate_index))
+```
 
 ## utci_comfort_band_comparison.py
 ![download](https://user-images.githubusercontent.com/84443868/208896167-66118f2c-6412-4eb0-a5c7-718e84c17656.png)
