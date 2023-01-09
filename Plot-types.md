@@ -29,6 +29,16 @@ for typology in typologies:
     comparison_comforts.append(ExternalComfort(sr_conc, typology))
 ```
 
+## timeseries_diurnal.py
+![download](https://user-images.githubusercontent.com/84443868/211318968-e9fcb2ae-f636-4a58-926f-ba19e6e34874.png)
+```
+from ladybugtools_toolkit.plot.timeseries_diurnal import timeseries_diurnal
+from ladybugtools_toolkit.ladybug_extension.datacollection import to_series
+
+plot = timeseries_diurnal(to_series(ec.universal_thermal_climate_index))
+```
+
+
 ## utci_comfort_band_comparison.py
 ![download](https://user-images.githubusercontent.com/84443868/208896167-66118f2c-6412-4eb0-a5c7-718e84c17656.png)
 ```
