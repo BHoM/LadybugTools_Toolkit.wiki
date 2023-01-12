@@ -1,4 +1,4 @@
-This page is a WIP of plot types and examples. 
+This page is a WIP of plot types and examples. Plots are in active development and this page may quickly become out of date. 
 
 Python files related to plots are available under C:\ProgramData\BHoM\Extensions\PythonCode\LadybugTools_Toolkit\src\ladybugtools_toolkit\plot
 
