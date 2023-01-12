@@ -35,7 +35,7 @@ for typology in typologies:
 from ladybugtools_toolkit.plot.timeseries_diurnal import timeseries_diurnal
 from ladybugtools_toolkit.ladybug_extension.datacollection import to_series
 
-plot = timeseries_diurnal(to_series(ec.universal_thermal_climate_index))
+plot = timeseries_diurnal(to_series(comparison_comforts[0].universal_thermal_climate_index))
 ```
 
 ## timeseries_heatmap.py
@@ -44,7 +44,7 @@ plot = timeseries_diurnal(to_series(ec.universal_thermal_climate_index))
 from ladybugtools_toolkit.plot.timeseries_heatmap import timeseries_heatmap
 from ladybugtools_toolkit.ladybug_extension.datacollection import to_series
 
-plot = timeseries_heatmap(to_series(ec.universal_thermal_climate_index))
+plot = timeseries_heatmap(to_series(comparison_comforts[0].universal_thermal_climate_index))
 ```
 
 ## utci_comfort_band_comparison.py
@@ -107,7 +107,7 @@ plot = utci_pie(comparison_comforts[0].universal_thermal_climate_index)
 from ladybugtools_toolkit.plot.week_profile import week_profile
 from ladybugtools_toolkit.ladybug_extension.datacollection import to_series
 
-plot = week_profile(to_series(ec.universal_thermal_climate_index))
+plot = week_profile(to_series(comparison_comforts[0].universal_thermal_climate_index))
 ```
 ## wind_speed_direction_frequency.py
 ![download](https://user-images.githubusercontent.com/84443868/210842144-73bcce02-782e-417e-8df0-57c95a388384.png)
