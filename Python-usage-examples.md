@@ -1,6 +1,8 @@
 This page contains some assorted examples of capability and usage of the Python scripts contained within the toolkit. 
 
-## Open an EPW file and read its data
+## EPW file
+
+### Open and read
 
 ```
 from ladybug.epw import EPW
@@ -23,7 +25,24 @@ An EPW file usually contains many data elements. In Jupyter, these can be viewed
 
 Tabbing also exposes a lot of additional functionality that can be applied to the epw object. Refer to the [Ladybug documentation](https://www.ladybug.tools/ladybug/docs/ladybug.epw.html) for more guidance. 
 
-## Create pre-defined and custom typologies
+### Edit
+
+Values in an EPW file can be edited, and the file saved. It is good practice to create a new copy of the file when saving. 
+
+```
+import numpy as np
+from ladybug.epw import EPW
+
+epw_path = r"C:\path\to\your_weather_file.epw" # epw path goes here
+epw = EPW(epw_path)
+
+new_vals = [i for i in np.arange(8760)] # new values go here
+epw.wind_speed.values = new_vals
+new_path = epw_path.parent / f"{epw_path.stem}_EDIT.epw"
+epw.save(new_path)
+```
+
+## Typologies
 
 A number of typologies have been pre-defined and can be accessed by:
 
