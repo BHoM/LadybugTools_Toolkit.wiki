@@ -20,7 +20,7 @@ typologies = [
     Typologies.SKY_SHELTER.value
 ]
 
-sr_conc = SimulationResult(epw_path, Materials.CONCRETE_PAVEMENT.value, Materials.METAL_REFLECTIVE.value)
+sr_conc = SimulationResult(epw_path, Materials.LBT_ConcretePavement.value, Materials.LBT_MetalSurface.value)
 if not sr_conc.is_run():
     sr_conc.run()
 
@@ -32,19 +32,19 @@ for typology in typologies:
 ## timeseries_diurnal.py
 ![download](https://user-images.githubusercontent.com/84443868/211318968-e9fcb2ae-f636-4a58-926f-ba19e6e34874.png)
 ```
-from ladybugtools_toolkit.plot.timeseries_diurnal import timeseries_diurnal
-from ladybugtools_toolkit.ladybug_extension.datacollection import to_series
+from ladybugtools_toolkit.plot import diurnal
+from ladybugtools_toolkit.ladybug_extension.datacollection import collection_to_series
 
-plot = timeseries_diurnal(to_series(comparison_comforts[0].universal_thermal_climate_index))
+plot = diurnal(collection_to_series(comparison_comforts[0].universal_thermal_climate_index), period="monthly")
 ```
 
 ## timeseries_heatmap.py
 ![download](https://user-images.githubusercontent.com/84443868/211319237-0813ae1e-0333-41b4-b9b1-598857addb6d.png)
 ```
-from ladybugtools_toolkit.plot.timeseries_heatmap import timeseries_heatmap
-from ladybugtools_toolkit.ladybug_extension.datacollection import to_series
+from ladybugtools_toolkit.plot import heatmap
+from ladybugtools_toolkit.ladybug_extension.datacollection import collection_to_series
 
-plot = timeseries_heatmap(to_series(comparison_comforts[0].universal_thermal_climate_index))
+plot = heatmap(collection_to_series(comparison_comforts[0].universal_thermal_climate_index))
 ```
 
 ## utci_comfort_band_comparison.py
