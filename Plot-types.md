@@ -30,7 +30,8 @@ for typology in typologies:
 ```
 
 ## timeseries_diurnal.py
-![download](https://user-images.githubusercontent.com/84443868/211318968-e9fcb2ae-f636-4a58-926f-ba19e6e34874.png)
+//![download](https://user-images.githubusercontent.com/84443868/211318968-e9fcb2ae-f636-4a58-926f-ba19e6e34874.png)
+![download](https://github.com/BHoM/LadybugTools_Toolkit/assets/142492848/2d6cba74-2417-4fe6-b183-ad500527b041)
 ```
 from ladybugtools_toolkit.plot import diurnal
 from ladybugtools_toolkit.ladybug_extension.datacollection import collection_to_series
@@ -50,29 +51,27 @@ plot = heatmap(collection_to_series(comparison_comforts[0].universal_thermal_cli
 ## utci_comfort_band_comparison.py
 ![download](https://user-images.githubusercontent.com/84443868/208896167-66118f2c-6412-4eb0-a5c7-718e84c17656.png)
 ```
-from ladybugtools_toolkit.plot.utci_comfort_band_comparison import utci_comfort_band_comparison
-from ladybug.analysisperiod import AnalysisPeriod
+from ladybugtools_toolkit.plot import utci_comfort_band_comparison
 
-ap = AnalysisPeriod()
 utcis = [u.universal_thermal_climate_index for u in comparison_comforts]
 
-plot = utci_comfort_band_comparison(utcis, ap)
+plot = utci_comfort_band_comparison(utcis, identifiers=["Concrete Pavement", "Reflective Metal"])
 ```
 
 ## utci_comparison_diurnal.py
 ![download](https://user-images.githubusercontent.com/84443868/209164457-39751aa3-57e7-4290-b7d4-6cf4a3327355.png)
 ```
-from ladybugtools_toolkit.plot.utci_comparison_diurnal import utci_comparison_diurnal
+from ladybugtools_toolkit.plot import utci_comparison_diurnal_day
 
 utcis = [u.universal_thermal_climate_index for u in comparison_comforts]
 
-plot = utci_comparison_diurnal(utcis)
+plot = utci_comparison_diurnal_day(utcis, month=1)
 ```
 
 ## utci_heatmap_difference.py
 ![download](https://user-images.githubusercontent.com/84443868/209175026-d3ced157-da91-4efc-b649-b1a7e0f1076e.png)
 ```
-from ladybugtools_toolkit.plot.utci_heatmap_difference import utci_heatmap_difference
+from ladybugtools_toolkit.plot import utci_heatmap_difference
 
 plot = utci_heatmap_difference(comparison_comforts[0].universal_thermal_climate_index, comparison_comforts[1].universal_thermal_climate_index)
 ```
@@ -80,7 +79,7 @@ plot = utci_heatmap_difference(comparison_comforts[0].universal_thermal_climate_
 ## utci_distance_to_comfortable.py
 ![download](https://user-images.githubusercontent.com/84443868/208897023-721b61dd-51c7-4700-a79e-5a38e38afd6a.png)
 ```
-from ladybugtools_toolkit.plot.utci_distance_to_comfortable import utci_distance_to_comfortable
+from ladybugtools_toolkit.plot import utci_distance_to_comfortable
 
 plot = utci_distance_to_comfortable(comparison_comforts[0].universal_thermal_climate_index)
 ```
@@ -88,7 +87,7 @@ plot = utci_distance_to_comfortable(comparison_comforts[0].universal_thermal_cli
 ## utci_heatmap.py
 ![download](https://user-images.githubusercontent.com/84443868/209180250-3fd57e4a-4d52-4f29-aaaf-f0c894473690.png)
 ```
-from ladybugtools_toolkit.plot.utci_heatmap import utci_heatmap
+from ladybugtools_toolkit.plot import utci_heatmap
 
 plot = utci_heatmap(comparison_comforts[0].universal_thermal_climate_index)
 ```
@@ -97,22 +96,22 @@ plot = utci_heatmap(comparison_comforts[0].universal_thermal_climate_index)
 ## utci_pie.py
 ![download](https://user-images.githubusercontent.com/84443868/208898704-bfa38478-4b14-4d45-805a-4f4f6db47be1.png)
 ```
-from ladybugtools_toolkit.plot.utci_pie import utci_pie
+from ladybugtools_toolkit.plot import utci_pie
 
 plot = utci_pie(comparison_comforts[0].universal_thermal_climate_index)
 ```
 ## week_profile.py
 ![download](https://user-images.githubusercontent.com/84443868/210841097-a5915c34-ec36-4683-a722-ea1c836228c6.png)
 ```
-from ladybugtools_toolkit.plot.week_profile import week_profile
-from ladybugtools_toolkit.ladybug_extension.datacollection import to_series
+from ladybugtools_toolkit.plot import diurnal
+from ladybugtools_toolkit.ladybug_extension.datacollection import collection_to_series
 
-plot = week_profile(to_series(comparison_comforts[0].universal_thermal_climate_index))
+plot = diurnal(collection_to_series(comparison_comforts[0].universal_thermal_climate_index), period="weekly")
 ```
 ## wind_speed_direction_frequency.py
 ![download](https://user-images.githubusercontent.com/84443868/210842144-73bcce02-782e-417e-8df0-57c95a388384.png)
 ```
-from ladybugtools_toolkit.plot.wind_speed_direction_frequency import wind_speed_direction_frequency
+from ladybugtools_toolkit.plot._wind import wind_speed_direction_frequency
 from ladybug.epw import EPW
 
 epw = EPW(epw_path)
@@ -125,13 +124,13 @@ plot = wind_speed_direction_frequency(
 ## windrose_py
 ![download](https://user-images.githubusercontent.com/84443868/210842731-6403c30a-a361-404a-89af-0a3fb1a75865.png)
 ```
-from ladybugtools_toolkit.plot.windrose import windrose
+from ladybugtools_toolkit.plot import windrose
 from ladybug.epw import EPW
 
 epw = EPW(epw_path)
 
 plot = windrose(
-    epw,
+    epw.wind_direction,
     epw.wind_speed
 )
 ```
@@ -143,6 +142,9 @@ Some plot types return an axis object rather than a figure object. This provides
 To set up a figure with a single axis:
 
 ```
+import matplotlib.pyplot as plt
+from ladybugtools_toolkit.plot import utci_journey
+
 fig, ax = plt.subplots(1, 1, figsize=(10,3))
 utci_journey([23,34,12], ax=ax)
 ```
