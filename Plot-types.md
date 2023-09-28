@@ -58,13 +58,13 @@ plot = utci_comfort_band_comparison(utcis, identifiers=["Concrete Pavement", "Re
 ```
 
 ## utci_comparison_diurnal.py
-![download](https://github.com/BHoM/LadybugTools_Toolkit/assets/142492848/5958f100-9a6e-4ed4-93f9-bf4948888458)
+![download](https://github.com/BHoM/LadybugTools_Toolkit/assets/142492848/56ef78c3-cad8-4a10-a20f-0358a0d5b0ae)
 ```
 from ladybugtools_toolkit.plot import utci_comparison_diurnal_day
 
 utcis = [u.universal_thermal_climate_index for u in comparison_comforts]
 
-plot = utci_comparison_diurnal_day(utcis, month=1)
+plot = utci_comparison_diurnal_day(utcis, month=1, collection_ids=["Concrete Pavement", "Reflective Metal"])
 ```
 
 ## utci_heatmap_difference.py
