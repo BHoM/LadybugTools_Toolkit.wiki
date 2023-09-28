@@ -30,7 +30,6 @@ for typology in typologies:
 ```
 
 ## timeseries_diurnal.py
-//![download](https://user-images.githubusercontent.com/84443868/211318968-e9fcb2ae-f636-4a58-926f-ba19e6e34874.png)
 ![download](https://github.com/BHoM/LadybugTools_Toolkit/assets/142492848/2d6cba74-2417-4fe6-b183-ad500527b041)
 ```
 from ladybugtools_toolkit.plot import diurnal
@@ -40,7 +39,7 @@ plot = diurnal(collection_to_series(comparison_comforts[0].universal_thermal_cli
 ```
 
 ## timeseries_heatmap.py
-![download](https://user-images.githubusercontent.com/84443868/211319237-0813ae1e-0333-41b4-b9b1-598857addb6d.png)
+![download](https://github.com/BHoM/LadybugTools_Toolkit/assets/142492848/0c71bda6-828c-4acb-99fb-11f21d6c7127)
 ```
 from ladybugtools_toolkit.plot import heatmap
 from ladybugtools_toolkit.ladybug_extension.datacollection import collection_to_series
@@ -49,7 +48,7 @@ plot = heatmap(collection_to_series(comparison_comforts[0].universal_thermal_cli
 ```
 
 ## utci_comfort_band_comparison.py
-![download](https://user-images.githubusercontent.com/84443868/208896167-66118f2c-6412-4eb0-a5c7-718e84c17656.png)
+![download](https://github.com/BHoM/LadybugTools_Toolkit/assets/142492848/be02d2b9-8bf3-4d11-ae7b-31cd1257d1e4)
 ```
 from ladybugtools_toolkit.plot import utci_comfort_band_comparison
 
@@ -59,7 +58,7 @@ plot = utci_comfort_band_comparison(utcis, identifiers=["Concrete Pavement", "Re
 ```
 
 ## utci_comparison_diurnal.py
-![download](https://user-images.githubusercontent.com/84443868/209164457-39751aa3-57e7-4290-b7d4-6cf4a3327355.png)
+![download](https://github.com/BHoM/LadybugTools_Toolkit/assets/142492848/5958f100-9a6e-4ed4-93f9-bf4948888458)
 ```
 from ladybugtools_toolkit.plot import utci_comparison_diurnal_day
 
@@ -69,7 +68,7 @@ plot = utci_comparison_diurnal_day(utcis, month=1)
 ```
 
 ## utci_heatmap_difference.py
-![download](https://user-images.githubusercontent.com/84443868/209175026-d3ced157-da91-4efc-b649-b1a7e0f1076e.png)
+![download](https://github.com/BHoM/LadybugTools_Toolkit/assets/142492848/4257100a-a979-4873-beb1-db2faddfc721)
 ```
 from ladybugtools_toolkit.plot import utci_heatmap_difference
 
@@ -77,7 +76,7 @@ plot = utci_heatmap_difference(comparison_comforts[0].universal_thermal_climate_
 ```
 
 ## utci_distance_to_comfortable.py
-![download](https://user-images.githubusercontent.com/84443868/208897023-721b61dd-51c7-4700-a79e-5a38e38afd6a.png)
+![download](https://github.com/BHoM/LadybugTools_Toolkit/assets/142492848/09be1d52-1e76-40b6-971b-03c4bf81b3a0)
 ```
 from ladybugtools_toolkit.plot import utci_distance_to_comfortable
 
@@ -85,31 +84,32 @@ plot = utci_distance_to_comfortable(comparison_comforts[0].universal_thermal_cli
 ```
 
 ## utci_heatmap.py
-![download](https://user-images.githubusercontent.com/84443868/209180250-3fd57e4a-4d52-4f29-aaaf-f0c894473690.png)
+![download](https://github.com/BHoM/LadybugTools_Toolkit/assets/142492848/334c02ce-6a24-4bbb-a458-76bf06890fe6)
 ```
 from ladybugtools_toolkit.plot import utci_heatmap
 
 plot = utci_heatmap(comparison_comforts[0].universal_thermal_climate_index)
 ```
 
-
 ## utci_pie.py
-![download](https://user-images.githubusercontent.com/84443868/208898704-bfa38478-4b14-4d45-805a-4f4f6db47be1.png)
+![download](https://github.com/BHoM/LadybugTools_Toolkit/assets/142492848/c387cd22-32a3-4efe-a089-a39805582cc7)
 ```
 from ladybugtools_toolkit.plot import utci_pie
 
 plot = utci_pie(comparison_comforts[0].universal_thermal_climate_index)
 ```
+
 ## week_profile.py
-![download](https://user-images.githubusercontent.com/84443868/210841097-a5915c34-ec36-4683-a722-ea1c836228c6.png)
+![download](https://github.com/BHoM/LadybugTools_Toolkit/assets/142492848/82e6c0db-6e89-4b5b-94c5-0cbc71a95191)
 ```
 from ladybugtools_toolkit.plot import diurnal
 from ladybugtools_toolkit.ladybug_extension.datacollection import collection_to_series
 
 plot = diurnal(collection_to_series(comparison_comforts[0].universal_thermal_climate_index), period="weekly")
 ```
+
 ## wind_speed_direction_frequency.py
-![download](https://user-images.githubusercontent.com/84443868/210842144-73bcce02-782e-417e-8df0-57c95a388384.png)
+![download](https://github.com/BHoM/LadybugTools_Toolkit/assets/142492848/ffcf13f4-2753-47f0-b887-d8923729a879)
 ```
 from ladybugtools_toolkit.plot._wind import wind_speed_direction_frequency
 from ladybug.epw import EPW
@@ -121,8 +121,9 @@ plot = wind_speed_direction_frequency(
     epw.wind_direction
 )
 ```
+
 ## windrose_py
-![download](https://user-images.githubusercontent.com/84443868/210842731-6403c30a-a361-404a-89af-0a3fb1a75865.png)
+![download](https://github.com/BHoM/LadybugTools_Toolkit/assets/142492848/c0dc3f63-809b-46ff-a911-c90439356575)
 ```
 from ladybugtools_toolkit.plot import windrose
 from ladybug.epw import EPW
