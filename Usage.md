@@ -10,7 +10,7 @@ A Jupyter notebook is a recommended way of creating and tinkering with Python sc
 For convenient access to the Jupyter environment, you may wish to create a batch file:
 1. Create a new text file in a useful location, such as on your desktop. Call it `jupyter.bat` (or any file name with extension .bat).
 2. Right-click the file (or shift + right-click if you're on Windows 11) and select 'Edit'. 
-3. Add the following text to the file: 
+3. Add the following text to the file. Change the path at the end to a folder on your computer where you will save your Jupyter notebooks. 
 
 ```
 cmd.exe /K C:/ProgramData/BHoM/Extensions/PythonEnvironments/Python_Toolkit/v3_10/Scripts/jupyter-lab.exe --autoreload --NotebookApp.token='' --notebook-dir "C:\any\folder\on\your\machine"
