@@ -14,6 +14,9 @@ from ladybugtools_toolkit.plot import utci_journey
 
 fig, ax = plt.subplots(1, 1, figsize=(10,3))
 utci_journey([23,34,12], ax=ax)
+
+![2aacd16f-27bf-41cf-b29e-1b6b1aae56eb](https://github.com/user-attachments/assets/c9f9846b-915d-43b6-a16e-fe943a3b3650)
+
 ```
 
 This sets up a figure with a single subplot (the `1, 1` means 1 subplot along and 1 subplot down), sets its size, and adds a utci_journey to the figure. 
