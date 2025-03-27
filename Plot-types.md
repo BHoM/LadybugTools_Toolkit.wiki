@@ -16,5 +16,86 @@ fig, ax = plt.subplots(1, 1, figsize=(10,3))
 utci_journey([23,34,12], ax=ax)
 
 ```
-
 This sets up a figure with a single subplot (the `1, 1` means 1 subplot along and 1 subplot down), sets its size, and adds a utci_journey to the figure. 
+
+## _condensation_potential
+
+Create a plot of the condensation potential for a given set of timeseries dry bulb temperature and dew point temperature.
+
+    Args:
+        dry_bulb_temperature (pd.Series):
+            The dry bulb temperature dataset.
+        dew_point_temperature (pd.Series):
+            The dew point temperature dataset.
+        ax (plt.Axes, optional):
+            An optional plt.Axes object to populate. Defaults to None,
+            which creates a new plt.Axes object.
+        dbt_quantile (float, optional):
+            The quantile of the dry bulb temperature to use for the
+            condensation potential calculation. Defaults to 0.1.
+        dpt_quantile (float, optional):
+            The quantile of the dew point temperature to use for the
+            condensation potential calculation. Defaults to 0.9.
+        **kwargs:
+            A set of kwargs to pass to plt.plot.
+
+    Returns:
+        plt.Axes: The plt.Axes object populated with the plot.
+
+![29dae7ac-e461-41d4-abcf-2ac29b1acbce](https://github.com/user-attachments/assets/7d7043ac-1e90-40a3-a554-67d651a4263d)
+
+```python
+
+from ladybug.epw import EPW
+from ladybugtools_toolkit.ladybug_extension.datacollection import collection_to_series
+epw_path = r" Paste path to epw file inside quotation marks "
+epw = EPW(epw_path)
+temp = collection_to_series(epw.dry_bulb_temperature)
+dewp = collection_to_series(epw.dew_point_temperature)
+
+from ladybugtools_toolkit.plot._condensation_potential import condensation_potential
+condensation_potential(temp, dewp)
+
+```
+
+## _degree_days
+
+Plot the heating and cooling degree days from a given EPW object.
+
+    Args:
+        epw (EPW):
+            An EPW object.
+        heat_base (float, optional):
+            The temperature at which heating kicks in. Defaults to 18.
+        cool_base (float, optional):
+            The temperature at which cooling kicks in. Defaults to 23.
+        **kwargs:
+            Additional keyword arguments to pass to the plot. These can include:
+            heat_color (str):
+                The color of the heating degree days bars.
+            cool_color (str):
+                The color of the cooling degree days bars.
+            figsize (Tuple[float]):
+                The size of the figure.
+
+    Returns:
+        Figure:
+            A matplotlib Figure object.
+
+![d92079f5-d950-4783-9205-49f83fb8753b](https://github.com/user-attachments/assets/6852eb03-bcd1-401e-898f-ef48b639fa97)
+
+You can plot heating and cooling in the same plot (degree_days), or plot them separately (heating_degree_days), (cooling_degree_days)
+
+```python
+from ladybug.epw import EPW
+epw_path = r" Paste path to epw file inside quotation marks "
+epw = EPW(epw_path)
+
+from ladybugtools_toolkit.plot._degree_days import degree_days
+from ladybugtools_toolkit.plot._degree_days import heating_degree_days
+from ladybugtools_toolkit.plot._degree_days import cooling_degree_days
+degree_days(epw)
+heating_degree_days(epw)
+cooling_degree_days(epw)
+```
+
