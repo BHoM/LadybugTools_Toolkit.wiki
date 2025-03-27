@@ -99,3 +99,33 @@ heating_degree_days(epw)
 cooling_degree_days(epw)
 ```
 
+## _evaporative_cooling_potential
+
+Plot evaporative cooling potential (DBT - DPT).
+
+    Args:
+        dbt (pd.Series):
+            A pandas Series containing Dry Bulb Temperature data.
+        dpt (pd.Series):
+            A pandas Series containing Dew Point Temperature data.
+        ax (plt.Axes, optional):
+            The matplotlib axes to plot the figure on. Defaults to None.
+        **kwargs:
+            Additional keyword arguments to pass to the heatmap function.
+
+    Returns:
+        plt.Axes: The matplotlib axes.
+
+![1fd6484a-9938-463d-991f-18e73d7ccec6](https://github.com/user-attachments/assets/4e61f8f4-9dae-4afd-9226-d0bdf27b0683)
+
+```python
+from ladybug.epw import EPW
+from ladybugtools_toolkit.ladybug_extension.datacollection import collection_to_series
+epw_path = r" Paste path to epw file inside quotation marks "
+epw = EPW(epw_path)
+temp = collection_to_series(epw.dry_bulb_temperature)
+dewp = collection_to_series(epw.dew_point_temperature)
+
+from ladybugtools_toolkit.plot._evaporative_cooling_potential import evaporative_cooling_potential
+evaporative_cooling_potential(temp,dewp)
+```
