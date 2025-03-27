@@ -150,7 +150,7 @@ Plot radiant cooling potential.
 ```python
 from ladybug.epw import EPW
 from ladybugtools_toolkit.ladybug_extension.datacollection import collection_to_series
-epw_path = r"C:\Users\msandmer\OneDrive - Buro Happold\Desktop\downloaded epw\SWE_ST_Stockholm.Arlanda.AP.024600_TMYx.epw"
+epw_path = r" Paste path to epw file inside quotation marks "
 epw = EPW(epw_path)
 dewp = collection_to_series(epw.dew_point_temperature)
 
