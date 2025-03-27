@@ -129,3 +129,31 @@ dewp = collection_to_series(epw.dew_point_temperature)
 from ladybugtools_toolkit.plot._evaporative_cooling_potential import evaporative_cooling_potential
 evaporative_cooling_potential(temp,dewp)
 ```
+
+## _radiand_cooling_potential
+
+Plot radiant cooling potential.
+
+    Args:
+        dpt (pd.Series):
+            A pandas series of dew point temperature.
+        ax (plt.Axes, optional):
+            The matplotlib axes to plot the figure on. Defaults to None.
+        **kwargs:
+            Additional keyword arguments to pass to matplotlib.pyplot.plot.
+
+    Returns:
+        plt.Axes: The matplotlib axes.
+
+![b13dc961-ad99-47a8-be1e-327e0411ed1d](https://github.com/user-attachments/assets/c377b3b0-bcb9-4635-adc0-28e50e61d98f)
+
+```python
+from ladybug.epw import EPW
+from ladybugtools_toolkit.ladybug_extension.datacollection import collection_to_series
+epw_path = r"C:\Users\msandmer\OneDrive - Buro Happold\Desktop\downloaded epw\SWE_ST_Stockholm.Arlanda.AP.024600_TMYx.epw"
+epw = EPW(epw_path)
+dewp = collection_to_series(epw.dew_point_temperature)
+
+from ladybugtools_toolkit.plot._radiant_cooling_potential import radiant_cooling_potential
+radiant_cooling_potential(dewp)
+```
