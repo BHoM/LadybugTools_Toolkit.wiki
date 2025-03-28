@@ -16,7 +16,9 @@ fig, ax = plt.subplots(1, 1, figsize=(10,3))
 utci_journey([23,34,12], ax=ax)
 
 ```
-This sets up a figure with a single subplot (the `1, 1` means 1 subplot along and 1 subplot down), sets its size, and adds a utci_journey to the figure. 
+This sets up a figure with a single subplot (the `1, 1` means 1 subplot along and 1 subplot down), sets its size, and adds a utci_journey to the figure.
+
+##
 
 ## _condensation_potential
 
@@ -157,3 +159,30 @@ dewp = collection_to_series(epw.dew_point_temperature)
 from ladybugtools_toolkit.plot._radiant_cooling_potential import radiant_cooling_potential
 radiant_cooling_potential(dewp)
 ```
+
+## _seasonality
+
+Create a plot which shows where the seasohn threshholds are for the input EPW object.
+
+    Args:
+        epw (EPW):
+            An EPW object.
+        ax (plt.Axes, optional):
+            A matplotlib axes object. Default is None which uses the current axes.
+        color_config (dict[str, str], optional):
+            A dictionary of colors for each season. If None, then default will be used.
+        **kwargs:
+            title (str):
+                The title of the plot. If not provided, then the name of the EPW file is used.
+
+![fa116977-a8ff-4414-9fc1-37642901a035](https://github.com/user-attachments/assets/565fa529-c5c2-4dd1-833f-d8c34a5a75ed)
+
+```python
+from ladybug.epw import EPW
+epw_path = r" Paste path to epw file inside quotation marks "
+epw = EPW(epw_path)
+
+from ladybugtools_toolkit.plot._seasonality import seasonality_comparison
+seasonality_comparison(epw)
+```
+
