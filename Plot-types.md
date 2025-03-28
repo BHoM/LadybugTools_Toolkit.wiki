@@ -186,3 +186,37 @@ from ladybugtools_toolkit.plot._seasonality import seasonality_comparison
 seasonality_comparison(epw)
 ```
 
+## _skymatrix
+
+Create a sky matrix image.
+
+    Args:
+        epw (EPW):
+            A EPW object.
+        ax (plt.Axes, optional):
+            The matplotlib Axes to plot on. Defaults to None which uses the current Axes.
+        analysis_period (AnalysisPeriod, optional):
+            An AnalysisPeriod. Defaults to AnalysisPeriod().
+        density (int, optional):
+            Sky matrix density. Defaults to 1.
+        show_title (bool, optional):
+            Show the title. Defaults to True.
+        show_colorbar (bool, optional):
+            Show the colorbar. Defaults to True.
+        **kwargs:
+            Additional keyword arguments to pass to the plotting function.
+
+    Returns:
+        Figure:
+            A matplotlib Figure object.
+
+![b5547a96-9af1-4c49-bdc4-8523a7551886](https://github.com/user-attachments/assets/821d81ff-4919-4025-8a20-261830245461)
+
+```python
+from ladybug.epw import EPW
+epw_path = r" Paste path to epw file inside quotation marks "
+epw = EPW(epw_path)
+
+from ladybugtools_toolkit.plot._skymatrix import skymatrix
+skymatrix(epw)
+```
