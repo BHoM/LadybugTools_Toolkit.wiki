@@ -220,3 +220,72 @@ epw = EPW(epw_path)
 from ladybugtools_toolkit.plot._skymatrix import skymatrix
 skymatrix(epw)
 ```
+
+## _sunpath
+
+Plot a sun-path for the given Location and analysis period.
+
+    Args:
+        location (Location):
+            A ladybug Location object.
+        ax (plt.Axes, optional):
+            A matplotlib Axes object. Defaults to None.
+        analysis_period (AnalysisPeriod, optional):
+            _description_. Defaults to None.
+        data_collection (HourlyContinuousCollection, optional):
+            An aligned data collection. Defaults to None.
+        cmap (str, optional):
+            The colormap to apply to the aligned data_collection. Defaults to None.
+        norm (BoundaryNorm, optional):
+            A matplotlib BoundaryNorm object containing colormap boundary mapping information.
+            Defaults to None.
+        sun_size (float, optional):
+            The size of each sun in the plot. Defaults to 0.2.
+        show_grid (bool, optional):
+            Set to True to show the grid. Defaults to True.
+        show_legend (bool, optional):
+            Set to True to include a legend in the plot if data_collection passed. Defaults to True.
+    Returns:
+        plt.Axes:
+            A matplotlib Axes object.
+
+![16a8ca83-fec5-4940-af42-359c940c8dd9](https://github.com/user-attachments/assets/2d191812-0293-4caa-8dae-8805f5b06fa4)
+
+```python
+from ladybug.epw import EPW, Location
+epw_path = r" Paste path to epw file inside quotation marks "
+epw = EPW(epw_path)
+location = epw.location
+
+from ladybugtools_toolkit.plot._sunpath import sunpath
+sunpath(location)
+```
+
+## _misc
+
+Plot cloud cover categories from an EPW file.
+
+    Args:
+        epw (EPW):
+            The EPW file to plot.
+        ax (plt.Axes, optional):
+            A matploltib axes to plot on. Defaults to None.
+
+    Returns:
+        plt.Axes:
+            The matplotlib axes.
+
+![0dfe7e62-9e0a-4c43-8cb8-2f5dacbcdf9a](https://github.com/user-attachments/assets/900dd7fd-7e1a-4997-878e-b7715ac27347)
+
+```python
+
+from ladybug.epw import EPW, Location
+epw_path = r" Paste path to epw file inside quotation marks "
+epw = EPW(epw_path)
+location = epw.location
+
+from ladybugtools_toolkit.plot._misc import hours_sunlight
+hours_sunlight(location)
+```
+
+## 
