@@ -288,4 +288,42 @@ from ladybugtools_toolkit.plot._misc import hours_sunlight
 hours_sunlight(location)
 ```
 
-## 
+## _monthly_histogram_proportion
+
+Create a monthly histogram of a pandas Series.
+
+    Args:
+        series (pd.Series):
+            The pandas Series to plot. Must have a datetime index.
+        bins (list[float]):
+            The bins to use for the histogram.
+        ax (plt.Axes, optional):
+            An optional plt.Axes object to populate. Defaults to None, which creates a new plt.Axes object.
+        labels (list[str], optional):
+            The labels to use for the histogram. Defaults to None, which uses the bin edges.
+        show_year_in_label (bool, optional):
+            Whether to show the year in the x-axis label. Defaults to False.
+        show_labels (bool, optional):
+            Whether to show the labels on the bars. Defaults to False.
+        show_legend (bool, optional):
+            Whether to show the legend. Defaults to False.
+        **kwargs:
+            Additional keyword arguments to pass to plt.bar.
+
+    Returns:
+        plt.Axes:
+            The populated plt.Axes object.
+
+![fdab2482-266e-4dfd-b117-358cab576764](https://github.com/user-attachments/assets/1f7e4b0a-eca8-4a6b-bf66-c53c39bff945)
+
+```python
+from ladybug.epw import EPW
+from ladybugtools_toolkit.ladybug_extension.datacollection import collection_to_series
+epw_path = r" Paste path to epw file inside quotation marks "
+epw = EPW(epw_path)
+dbt = collection_to_series(epw.dry_bulb_temperature)
+bins = [-30, -20, -10, 0, 10, 20, 30]
+
+from ladybugtools_toolkit.plot._monthly_histogram_proportion import monthly_histogram_proportion
+monthly_histogram_proportion(dbt, bins)
+
