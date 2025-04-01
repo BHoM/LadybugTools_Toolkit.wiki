@@ -326,4 +326,41 @@ bins = [-30, -20, -10, 0, 10, 20, 30]
 
 from ladybugtools_toolkit.plot._monthly_histogram_proportion import monthly_histogram_proportion
 monthly_histogram_proportion(dbt, bins)
+```
 
+## _psychrometric
+
+Create a psychrometric chart using a LB backend.
+
+    Args:
+        epw (EPW):
+            An EPW object.
+        cmap (Colormap, optional):
+            A colormap to color things with!. 
+            Default is "viridis".
+        analysis_period (AnalysisPeriod, optional):
+            An analysis period to filter values by. 
+            Default is whole year.
+        wet_bulb (bool, optional):
+            Plot wet-bulb temperature constant lines instead of enthalpy. 
+            Default is False.
+        psychro_polygons (PsychrometricPolygons, optional):
+            A PsychrometricPolygons object to use for plotting comfort polygons. 
+            Default is None.
+        figsize (tuple[float, float], optional):
+            A tuple of floats for the figure size. 
+            Default is (10, 7).
+
+    Returns:
+        plt.Figure:
+            A Figure object.
+
+![adf3518b-fa4c-4924-b886-f36de22e3b2d](https://github.com/user-attachments/assets/03e76a3e-f259-417f-9ac4-ebc22daad8da)
+
+```python
+from ladybug.epw import EPW 
+epw_path = r" Paste path to epw file inside quotation marks "
+epw = EPW(epw_path)
+
+from ladybugtools_toolkit.plot._psychrometric import psychrometric
+psychrometric(epw)
