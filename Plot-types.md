@@ -364,3 +364,43 @@ epw = EPW(epw_path)
 
 from ladybugtools_toolkit.plot._psychrometric import psychrometric
 psychrometric(epw)
+```
+## _utci
+
+Create a combined heatmap/histoghram figure for a UTCI data collection.
+
+    Args:
+        utci_collection (HourlyContinuousCollection):
+            A ladybug HourlyContinuousCollection object.
+        utci_categories (Categories, optional):
+            A Categories object with colors, ranges and limits. Defaults to UTCI_DEFAULT_CATEGORIES.
+        show_colorbar (bool, optional):
+            Set to True to show the colorbar. Defaults to True.
+        **kwargs:
+            Additional keyword arguments to pass.
+
+    Returns:
+        Figure:
+            A matplotlib Figure object.
+
+![3e099e3b-41c4-46e6-a569-fe14f0713dbe](https://github.com/user-attachments/assets/56248ef3-7a3e-46a9-9528-4c1263424022)
+
+```python
+from ladybug.epw import EPW
+from ladybugtools_toolkit.external_comfort.typology import Typology
+from ladybugtools_toolkit.external_comfort.simulate import SimulationResult
+from ladybugtools_toolkit.external_comfort.material import Materials
+from ladybugtools_toolkit.external_comfort.externalcomfort import ExternalComfort
+
+epw_path = r" Paste path to epw file inside quotation marks "
+epw = EPW(epw_path)
+dbt = epw.dry_bulb_temperature
+typology = Typology(identifier="Unshaded, wind (baseline)")
+ground_material = Materials.Generic_HW_Concrete
+shade_material = Materials.Generic_25mm_Wood
+sr = SimulationResult(epw_path, ground_material, shade_material)
+ec = ExternalComfort(sr, typology)
+
+from ladybugtools_toolkit.plot._utci import utci_heatmap_histogram
+utci_heatmap_histogram(ec.universal_thermal_climate_index)
+```
