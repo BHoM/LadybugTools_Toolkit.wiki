@@ -404,3 +404,92 @@ ec = ExternalComfort(sr, typology)
 from ladybugtools_toolkit.plot._utci import utci_heatmap_histogram
 utci_heatmap_histogram(ec.universal_thermal_climate_index)
 ```
+
+Create a histogram showing the distribution of UTCI values.
+
+    Args:
+        utci_collection (HourlyContinuousCollection):
+            A ladybug HourlyContinuousCollection object.
+        ax (plt.Axes, optional):
+            A matplotlib Axes object to plot on. Defaults to None.
+        utci_categories (Categories, optional):
+            A Categories object with colors, ranges and limits. Defaults to UTCI_DEFAULT_CATEGORIES.
+        show_labels (bool, optional):
+            Set to True to show the UTCI category labels on the plot. Defaults to False.
+        **kwargs:
+            Additional keyword arguments to pass to the plotting function.
+
+    Returns:
+        plt.Axes:
+            A matplotlib Axes object.
+
+![1b5a529e-a95a-4b12-8d4a-a75f5949e609](https://github.com/user-attachments/assets/ea29afc8-420d-4628-8705-6462184889ce)
+
+```python
+from ladybug.epw import EPW
+from ladybugtools_toolkit.external_comfort.typology import Typology
+from ladybugtools_toolkit.external_comfort.simulate import SimulationResult
+from ladybugtools_toolkit.external_comfort.material import Materials
+from ladybugtools_toolkit.external_comfort.externalcomfort import ExternalComfort
+
+epw_path = r" Paste path to epw file inside quotation marks "
+epw = EPW(epw_path)
+dbt = epw.dry_bulb_temperature
+typology = Typology(identifier="Unshaded, wind (baseline)")
+ground_material = Materials.Generic_HW_Concrete
+shade_material = Materials.Generic_25mm_Wood
+sr = SimulationResult(epw_path, ground_material, shade_material)
+ec = ExternalComfort(sr, typology)
+
+from ladybugtools_toolkit.plot._utci import utci_histogram
+utci_histogram(ec.universal_thermal_climate_index)
+```
+
+Plot the shade benefit category.
+
+    Args:
+        unshaded_utci (HourlyContinuousCollection | pd.Series):
+            A dataset containing unshaded UTCI values.
+        shaded_utci (HourlyContinuousCollection | pd.Series):
+            A dataset containing shaded UTCI values.
+        comfort_limits (tuple[float], optional):
+            The range within which "comfort" is achieved. Defaults to (9, 26).
+        location (Location, optional):
+            A location object used to plot sun up/down times. Defaults to None.
+        color_config (dict[str, str], optional):
+            A dictionary of colors for each shade-benefit category.
+            If None then defaults will be used.
+        figsize (tuple[float], optional):
+            The size of the figure. Defaults to (15, 5).
+        **kwargs:
+            Additional keyword arguments to pass to the plotting function.
+            title (str, optional):
+                The title of the plot. Defaults to None.
+
+    Returns:
+        plt.Figure:
+            A figure object.
+
+![45834e2c-fa1b-4fef-8361-e7df6d0f5f70](https://github.com/user-attachments/assets/3d5c7d68-3291-48a8-a984-edb195a7251e)
+
+```python
+from ladybug.epw import EPW
+from ladybugtools_toolkit.external_comfort.typology import Typology
+from ladybugtools_toolkit.external_comfort.simulate import SimulationResult
+from ladybugtools_toolkit.external_comfort.material import Materials
+from ladybugtools_toolkit.external_comfort.externalcomfort import ExternalComfort
+
+epw_path = r" Paste path to epw file inside quotation marks "
+epw = EPW(epw_path)
+dbt = epw.dry_bulb_temperature
+typologyOne = Typology(identifier="Unshaded", wind_speed_multiplier=2)
+typologyTwo = Typology(identifier="Shaded", wind_speed_multiplier=0.5)
+ground_material = Materials.Generic_HW_Concrete
+shade_material = Materials.Generic_25mm_Wood
+sr = SimulationResult(epw_path, ground_material, shade_material)
+ecUnshaded = ExternalComfort(sr, typologyOne)
+ecShaded = ExternalComfort(sr, typologyTwo)
+
+from ladybugtools_toolkit.plot._utci import utci_shade_benefit
+utci_shade_benefit(ecUnshaded.universal_thermal_climate_index, ecShaded.universal_thermal_climate_index)
+```
