@@ -575,3 +575,58 @@ ecShaded = ExternalComfort(sr, typologyTwo)
 from ladybugtools_toolkit.plot._utci import utci_heatmap_difference
 utci_heatmap_difference(ecUnshaded.universal_thermal_climate_index, ecShaded.universal_thermal_climate_index)
 ```
+
+Plot a single days UTCI with composite DBT, RH, MRT and WS components shown also.
+
+    Args:
+        utci (pd.Series):
+            An annual time-indexed series containing UTCI values.
+        dbt (pd.Series):
+            An annual time-indexed series containing DBT values.
+        mrt (pd.Series):
+            An annual time-indexed series containing MRT values.
+        rh (pd.Series):
+            An annual time-indexed series containing RH values.
+        ws (pd.Series):
+            An annual time-indexed series containing WS values.
+        ax (plt.Axes, optional):
+            The matplotlib Axes to plot on. Defaults to None which uses the current Axes.
+        month (int, optional):
+            The month to plot. Default is 6.
+        day (int, optional):
+             The day to plot. Default is 21.
+        kwargs:
+            Additional keyword arguments to pass to the matplotlib plot function.
+
+
+    Returns:
+        Figure:
+            A matplotlib Figure object.
+
+![2a7cb6bc-fcdc-4b12-b293-a3eb7ff3c8a1](https://github.com/user-attachments/assets/9b922f75-947b-4018-9440-2492a8647268)
+
+```python
+from ladybug.epw import EPW
+import pandas as pd
+from ladybugtools_toolkit.external_comfort.typology import Typology
+from ladybugtools_toolkit.external_comfort.simulate import SimulationResult
+from ladybugtools_toolkit.external_comfort.material import Materials
+from ladybugtools_toolkit.external_comfort.externalcomfort import ExternalComfort
+
+epw_path = r" Paste path to epw file inside quotation marks "
+epw = EPW(epw_path)
+dbt = epw.dry_bulb_temperature
+typology = Typology(identifier="Unshaded, wind (baseline)")
+ground_material = Materials.Generic_HW_Concrete
+shade_material = Materials.Generic_25mm_Wood
+sr = SimulationResult(epw_path, ground_material, shade_material)
+ec = ExternalComfort(sr, typology)
+utci = pd.Series(data=ec.universal_thermal_climate_index, index=pd.date_range(start="2025-01-01 00:00:00", end="2025-12-31 23:00:00", freq="h"), name="UTCI")
+dbt = pd.Series(data=ec.dry_bulb_temperature, index=pd.date_range(start="2025-01-01 00:00:00", end="2025-12-31 23:00:00", freq="h"), name="DBT")
+mrt = pd.Series(data=ec.mean_radiant_temperature, index=pd.date_range(start="2025-01-01 00:00:00", end="2025-12-31 23:00:00", freq="h"), name="MRT")
+rh = pd.Series(data=ec.relative_humidity, index=pd.date_range(start="2025-01-01 00:00:00", end="2025-12-31 23:00:00", freq="h"), name="RH")
+ws = pd.Series(data=ec.wind_speed, index=pd.date_range(start="2025-01-01 00:00:00", end="2025-12-31 23:00:00", freq="h"), name="WS")
+
+from ladybugtools_toolkit.plot._utci import utci_day_comfort_metrics
+utci_day_comfort_metrics(utci,dbt,mrt,rh,ws)
+```
