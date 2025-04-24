@@ -534,3 +534,44 @@ ec = ExternalComfort(sr, typology)
 from ladybugtools_toolkit.plot._utci import utci_pie
 utci_pie(ec.universal_thermal_climate_index)
 ```
+
+Create a heatmap showing the annual hourly UTCI difference between collections.
+
+    Args:
+        utci_collection1 (HourlyContinuousCollection):
+            The first UTCI collection.
+        utci_collection2 (HourlyContinuousCollection):
+            The second UTCI collection.
+        ax (plt.Axes, optional):
+            The matplotlib Axes to plot on. Defaults to None which uses the current Axes.
+
+        **kwargs:
+            Additional keyword arguments to pass to the heatmap function.
+
+    Returns:
+        plt.Axes:
+            A matplotlib Axes object.
+
+![c6117015-4e64-4a15-aedc-4ed0a334b089](https://github.com/user-attachments/assets/9e3b785a-5399-4cfc-800f-8504fe8a07c8)
+
+```python
+from ladybug.epw import EPW
+from ladybugtools_toolkit.external_comfort.typology import Typology
+from ladybugtools_toolkit.external_comfort.simulate import SimulationResult
+from ladybugtools_toolkit.external_comfort.material import Materials
+from ladybugtools_toolkit.external_comfort.externalcomfort import ExternalComfort
+
+epw_path = r" Paste path to epw file inside quotation marks "
+epw = EPW(epw_path)
+dbt = epw.dry_bulb_temperature
+typologyOne = Typology(identifier="Unshaded", wind_speed_multiplier=3)
+typologyTwo = Typology(identifier="Shaded", wind_speed_multiplier=0.5)
+ground_material = Materials.Generic_HW_Concrete
+shade_material = Materials.Generic_25mm_Wood
+sr = SimulationResult(epw_path, ground_material, shade_material)
+ecUnshaded = ExternalComfort(sr, typologyOne)
+ecShaded = ExternalComfort(sr, typologyTwo)
+
+from ladybugtools_toolkit.plot._utci import utci_heatmap_difference
+utci_heatmap_difference(ecUnshaded.universal_thermal_climate_index, ecShaded.universal_thermal_climate_index)
+```
