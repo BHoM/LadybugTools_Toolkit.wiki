@@ -493,3 +493,44 @@ ecShaded = ExternalComfort(sr, typologyTwo)
 from ladybugtools_toolkit.plot._utci import utci_shade_benefit
 utci_shade_benefit(ecUnshaded.universal_thermal_climate_index, ecShaded.universal_thermal_climate_index)
 ```
+
+Create a figure showing the UTCI proportion for the given analysis period.
+
+    Args:
+        utci_collection (HourlyContinuousCollection):
+            A ladybug HourlyContinuousCollection object.
+        ax (plt.Axes, optional):
+            The matplotlib Axes to plot on. Defaults to None which uses the current Axes.
+        show_legend (bool, optional):
+            Set to True to plot the legend also. Default is True.
+        show_values (bool, optional):
+            Set to True to show values. Default is True.
+        utci_categories (Categories, optional):
+            The UTCI categories to use. Defaults to UTCI_DEFAULT_CATEGORIES.
+        **kwargs:
+            Additional keyword arguments to pass to the plotting function.
+
+    Returns:
+        plt.Axes: A matplotlib Axes object.
+
+![a474ca80-87db-485c-bcb7-37ca6120c767](https://github.com/user-attachments/assets/d44f6ea7-694b-421e-a83c-a68f78833e38)
+
+```python
+from ladybug.epw import EPW
+from ladybugtools_toolkit.external_comfort.typology import Typology
+from ladybugtools_toolkit.external_comfort.simulate import SimulationResult
+from ladybugtools_toolkit.external_comfort.material import Materials
+from ladybugtools_toolkit.external_comfort.externalcomfort import ExternalComfort
+
+epw_path = r" Paste path to epw file inside quotation marks "
+epw = EPW(epw_path)
+dbt = epw.dry_bulb_temperature
+typology = Typology(identifier="Unshaded, wind (baseline)")
+ground_material = Materials.Generic_HW_Concrete
+shade_material = Materials.Generic_25mm_Wood
+sr = SimulationResult(epw_path, ground_material, shade_material)
+ec = ExternalComfort(sr, typology)
+
+from ladybugtools_toolkit.plot._utci import utci_pie
+utci_pie(ec.universal_thermal_climate_index)
+```
