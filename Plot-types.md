@@ -630,3 +630,98 @@ ws = pd.Series(data=ec.wind_speed, index=pd.date_range(start="2025-01-01 00:00:0
 from ladybugtools_toolkit.plot._utci import utci_day_comfort_metrics
 utci_day_comfort_metrics(utci,dbt,mrt,rh,ws)
 ```
+
+## Solar
+
+Create a solar radiation rose
+
+    Args:
+        epw_file (Path):
+            The EPW file representing the weather data/location to be visualised.
+        ax (plt.Axes, optional):
+            A polar axis onto which the radiation rose will be plotted.
+            Defaults to None.
+        rad_type (IrradianceType, optional):
+            The type of radiation to plot.
+            Defaults to "TOTAL".
+        analysis_period (AnalysisPeriod, optional):
+            The analysis period over which radiation shall be summarised.
+            Defaults to AnalysisPeriod().
+        tilt_angle (float, optional):
+            The tilt (from 0 at horizon, to 90 facing the sky) to asses.
+            Defaults to 0.
+        cmap (str, optional):
+            The colormap to apply.
+            Defaults to "YlOrRd".
+        directions (int, optional):
+            The number of directions to bin data into.
+            Defaults to 36.
+        label (bool, optional):
+            Set to True to include labels on teh plot.
+            Defaults to True.
+        bar_width (float, optional):
+            Set the bar width for each of the bins.
+            Defaults to 1.
+        lims (tuple[float, float], optional):
+            Set the limits of the plot.
+            Defaults to None.
+
+    Returns:
+        plt.Axes:
+            The matplotlib axes.
+
+![05a3b57b-adfa-41b2-a749-ee055e3950b6](https://github.com/user-attachments/assets/6d9e8b65-59d1-429f-8b68-dff6f4b622a4)
+
+```python
+from pathlib import Path
+epw_path = r" Paste path to epw file inside quotation marks "
+epw_file = Path(epw_path) 
+
+from ladybugtools_toolkit.solar import radiation_rose
+radiation_rose(epw_file)
+```
+
+Create a tilt-orientation factor plot.
+
+    Args:
+        epw_file (Path):
+            The EPW file representing the weather data/location to be visualised.
+        ax (plt.Axes, optional):
+            The axes to plot on.
+            Defaults to None.
+        rad_type (IrradianceType, optional):
+            The type of radiation to plot.
+            Defaults to TOTAL.
+        analysis_period (AnalysisPeriod, optional):
+            The analysis period over which radiation shall be summarised.
+            Defaults to AnalysisPeriod().
+        cmap (str, optional):
+            The colormap to apply.
+            Defaults to "YlOrRd".
+        directions (int, optional):
+            The number of directions to bin data into.
+            Defaults to 36.
+        tilts (int, optional):
+            The number of tilts to calculate.
+            Defaults to 9.
+        quantiles (tuple[float], optional):
+            The quantiles to plot.
+            Defaults to (0.05, 0.25, 0.5, 0.75, 0.95).
+        lims (tuple[float, float], optional):
+            The limits of the plot.
+            Defaults to None.
+
+    Returns:
+        plt.Axes:
+            The matplotlib axes.
+
+![70329e10-d76b-4356-ba90-787ab0ed4a47](https://github.com/user-attachments/assets/b8d6ed51-81aa-4311-9294-a3cc678b6577)
+
+```python
+from pathlib import Path
+epw_path = r" Paste path to epw file inside quotation marks "
+epw_file = Path(epw_path) 
+
+from ladybugtools_toolkit.solar import tilt_orientation_factor
+tilt_orientation_factor(epw_file)
+```
