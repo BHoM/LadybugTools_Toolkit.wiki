@@ -631,6 +631,187 @@ from ladybugtools_toolkit.plot._utci import utci_day_comfort_metrics
 utci_day_comfort_metrics(utci,dbt,mrt,rh,ws)
 ```
 
+Create a proportional bar chart showing how different UTCI collections
+    compare in terms of time within each comfort band.
+
+    Args:
+        utci_collections (list[HourlyContinuousCollection]):
+            A list of UTCI collections.
+        ax (plt.Axes, optional):
+            The matplotlib Axes to plot on. Defaults to None which uses the current Axes.
+        identifiers (list[str], optional):
+            A list of names to give each collection. Defaults to None.
+        utci_categories (Categories, optional):
+            The UTCI categories to use. Defaults to UTCI_DEFAULT_CATEGORIES.
+        density (bool, optional):
+            If True, then show percentage, otherwise show count. Defaults to True.
+        **kwargs:
+            Additional keyword arguments to pass to the function.
+
+    Returns:
+        plt.Axes:
+            A matplotlib Axes object.
+
+![5c74138e-b4f1-4724-9dff-77f21a8d7f88](https://github.com/user-attachments/assets/a41f4bfa-2792-4db1-92ba-23d3a67c551c)
+
+```python
+from ladybug.epw import EPW
+from ladybugtools_toolkit.external_comfort.typology import Typologies
+from ladybugtools_toolkit.external_comfort.simulate import SimulationResult
+from ladybugtools_toolkit.external_comfort.material import Materials
+from ladybugtools_toolkit.external_comfort.externalcomfort import ExternalComfort
+
+epw_path = r" Paste path to epw file inside quotation marks "
+epw = EPW(epw_path)
+dbt = epw.dry_bulb_temperature
+typology_one = Typologies.OPENFIELD
+typology_two = Typologies.SKY_SHELTER
+ground_material = Materials.Generic_HW_Concrete
+shade_material = Materials.Generic_25mm_Wood
+sr = SimulationResult(epw_path, ground_material, shade_material)
+ec_one = ExternalComfort(sr, typology_one)
+ec_two = ExternalComfort(sr, typology_two)
+utci_collection = ec_one.universal_thermal_climate_index, ec_two.universal_thermal_climate_index
+
+from ladybugtools_toolkit.plot._utci import utci_comfort_band_comparison
+utci_comfort_band_comparison(utci_collection)
+```
+
+Create a proportional bar chart showing how different UTCI collections
+    compare in terms of time within each comfort band.
+
+    Args:
+        utci_series (list[pd.Series]):
+            A list of UTCI series objects.
+        ax (plt.Axes, optional):
+            The matplotlib Axes to plot on. Defaults to None which uses the current Axes.
+        identifiers (list[str], optional):
+            A list of names to give each collection. Defaults to None.
+        utci_categories (Categories, optional):
+            The UTCI categories to use. Defaults to UTCI_DEFAULT_CATEGORIES.
+        density (bool, optional):
+            If True, then show percentage, otherwise show count. Defaults to True.
+        **kwargs:
+            Additional keyword arguments to pass to the function.
+
+    Returns:
+        plt.Axes:
+            A matplotlib Axes object.
+
+![34e21a37-4b29-4f9b-8b62-a5aee657ca78](https://github.com/user-attachments/assets/49eaa365-335d-4d35-b18e-b244e1b8cf1d)
+
+```python
+from ladybug.epw import EPW
+from ladybugtools_toolkit.external_comfort.typology import Typologies
+from ladybugtools_toolkit.external_comfort.simulate import SimulationResult
+from ladybugtools_toolkit.external_comfort.material import Materials
+from ladybugtools_toolkit.external_comfort.externalcomfort import ExternalComfort
+from ladybugtools_toolkit.ladybug_extension.datacollection import collection_to_series
+
+epw_path = r" Paste path to epw file inside quotation marks "
+epw = EPW(epw_path)
+dbt = epw.dry_bulb_temperature
+typology_one = Typologies.OPENFIELD
+typology_two = Typologies.SKY_SHELTER
+ground_material = Materials.Generic_HW_Concrete
+shade_material = Materials.Generic_25mm_Wood
+sr = SimulationResult(epw_path, ground_material, shade_material)
+ec_one = ExternalComfort(sr, typology_one)
+ec_two = ExternalComfort(sr, typology_two)
+utci_one_series = collection_to_series(ec_one.universal_thermal_climate_index)
+utci_two_series = collection_to_series(ec_two.universal_thermal_climate_index)
+utcis_series = (utci_one_series, utci_two_series)
+
+from ladybugtools_toolkit.plot._utci import utci_comfort_band_comparison_series
+utci_comfort_band_comparison_series(utcis_series)
+```
+
+Plot a set of UTCI collections on a single figure for monthly diurnal periods.
+
+    Args:
+        utci_collections (list[HourlyContinuousCollection]):
+            A list of UTCI collections.
+        ax (plt.Axes, optional):
+            The matplotlib Axes to plot on. Defaults to None which uses the current Axes.
+        month (int, optional):
+            The month to get the typical day from. Default is 6.
+        collection_ids (list[str], optional):
+            A list of descriptions for each of the input collections. Defaults to None.
+        agg (str, optional):
+            How to generate the "typical" day. Defualt is "mean" which uses the mean for each timestep in that month.
+        utci_categories (Categories, optional):
+            The UTCI categories to use. Defaults to UTCI_DEFAULT_CATEGORIES.
+        show_legend (bool, optional):
+            If True, show the legend. Defaults to True.
+        categories_in_legend (bool, optional):
+            If True, add the UTCI categories to the legend. Defaults to True.
+        **kwargs:
+            Additional keyword arguments to pass to the matplotlib plot function.
+            ylims (list[float], optional):
+                The y-axis limits. Defaults to None which just uses the min/ax of the fiven collections.
+
+    Returns:
+        Figure:
+            A matplotlib figure object.
+
+![b5412040-a727-430a-95ee-d6b9c2cdc004](https://github.com/user-attachments/assets/5814071f-cb74-40e8-a992-b8dea3d91f0c)
+
+```python
+from ladybug.epw import EPW
+from ladybugtools_toolkit.external_comfort.typology import Typologies
+from ladybugtools_toolkit.external_comfort.simulate import SimulationResult
+from ladybugtools_toolkit.external_comfort.material import Materials
+from ladybugtools_toolkit.external_comfort.externalcomfort import ExternalComfort
+
+epw_path = r" Paste path to epw file inside quotation marks "
+epw = EPW(epw_path)
+dbt = epw.dry_bulb_temperature
+typology_one = Typologies.OPENFIELD
+typology_two = Typologies.SKY_SHELTER
+typology_three = Typologies.NEAR_WATER
+ground_material = Materials.Generic_HW_Concrete
+shade_material = Materials.Generic_25mm_Wood
+sr = SimulationResult(epw_path, ground_material, shade_material)
+ec_one = ExternalComfort(sr, typology_one)
+ec_two = ExternalComfort(sr, typology_two)
+ec_three = ExternalComfort(sr,typology_three)
+utci_collection = [ec_one.universal_thermal_climate_index, ec_two.universal_thermal_climate_index, ec_three.universal_thermal_climate_index]
+
+from ladybugtools_toolkit.plot._utci import utci_comparison_diurnal_day
+utci_comparison_diurnal_day(utci_collection)
+```
+
+Create a figure showing the pseudo-journey between different UTCI conditions at a
+        given time of year
+
+    Args:
+        utci_values (float):
+            A list of UTCI values.
+        ax (plt.Axes, optional):
+            The matplotlib Axes to plot on. Defaults to None which uses the current Axes.
+        names (list[str], optional):
+            A list of names to label each value with. Defaults to None.
+        curve (bool, optional):
+            Whether to plot the pseudo-journey as a spline. Defaults to False.
+        show_legend (bool, optional):
+            Set to True to plot the UTCI comfort band legend also.
+        show_grid (bool, optional):
+            Set to True to include a grid on the plot.
+        utci_categories (Categories, optional):
+            The UTCI categories to use. Defaults to UTCI_DEFAULT_CATEGORIES.
+        **kwargs:
+            Additional keyword arguments to pass to the plotting function.
+
+    Returns:
+        plt.Axes: A matplotlib Axes object.
+
+![759c30a0-8dc6-4c87-8375-17712265c4ae](https://github.com/user-attachments/assets/7102b45e-1d13-4805-ad39-edff4877f28c)
+
+```python
+from ladybugtools_toolkit.plot._utci import utci_journey
+utci_journey((-20, 0, 5, 12, -1, 30, 21), names=("to cold","better now", "spring is on its way", "spring is here", "oh no, spring plants didn't make it", "lovley summer day", "favorite temperatur"))
+```
+
 ## Solar
 
 Create a solar radiation rose
