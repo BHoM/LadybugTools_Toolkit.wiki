@@ -805,11 +805,11 @@ Create a figure showing the pseudo-journey between different UTCI conditions at 
     Returns:
         plt.Axes: A matplotlib Axes object.
 
-![759c30a0-8dc6-4c87-8375-17712265c4ae](https://github.com/user-attachments/assets/7102b45e-1d13-4805-ad39-edff4877f28c)
+![fd9d832a-7964-4324-a693-21f758fc02a2](https://github.com/user-attachments/assets/5a8c3f82-e837-4c9f-b1a8-fc67f224380a)
 
 ```python
 from ladybugtools_toolkit.plot._utci import utci_journey
-utci_journey((-20, 0, 5, 12, -1, 30, 21), names=("to cold","better now", "spring is on its way", "spring is here", "oh no, spring plants didn't make it", "lovley summer day", "favorite temperatur"))
+utci_journey((-20, 0, 5, 12, -11, 30, 21), names=("to cold","better now", "spring is on its way", "spring is here", "oh no, is it winter again?", "lovley summer day", "favorite tempertur"))
 ```
 
 ## Solar
