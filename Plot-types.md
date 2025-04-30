@@ -812,7 +812,7 @@ from ladybugtools_toolkit.plot._utci import utci_journey
 utci_journey((-20, 0, 5, 12, -11, 30, 21), names=("to cold","better now", "spring is on its way", "spring is here", "oh no, is it winter again?", "lovley summer day", "favorite tempertur"))
 ```
 
-## Solar
+## solar
 
 Create a solar radiation rose
 
@@ -905,4 +905,169 @@ epw_file = Path(epw_path)
 
 from ladybugtools_toolkit.solar import tilt_orientation_factor
 tilt_orientation_factor(epw_file)
+```
+
+## wind
+
+Create a simple line plot of wind speed.
+
+        Args:
+            ax (plt.Axes, optional):
+                The axes to plot on. If None, the current axes will be used.
+            **kwargs:
+                Additional keyword arguments to pass to the function. These include:
+                title (str, optional):
+                    A title for the plot. Defaults to None.
+
+        Returns:
+            plt.Axes:
+                A matplotlib Axes object.
+
+![52e9233e-e617-4fef-bb65-36cf8c35fd15](https://github.com/user-attachments/assets/88f525fb-8ab0-4747-9fbb-84c5381a5ff7)
+
+```python
+from ladybug.epw import EPW 
+from ladybugtools_toolkit.wind import Wind
+epw_path = r" Paste path to epw file inside quotation marks "
+epw = EPW(epw_path)
+wind = Wind.from_epw(epw)
+wind.plot_timeseries()
+```
+
+Create a plot showing the annual wind speed and direction bins
+        using the month_time_average method.
+
+        Args:
+            ax (plt.Axes, optional):
+                The axes to plot on. If None, the current axes will be used.
+            show_values (bool, optional):
+                Whether to show values in the cells. Defaults to False.
+            show_arrows (bool, optional):
+                Whether to show the directional arrows on each patch.
+            other_data: (pd.Series, optional):
+                The other data to align with the wind direction and speed.
+                Defaults to None which uses wind speed.
+            **kwargs:
+                Additional keyword arguments to pass to the pcolor function.
+                title (str, optional):
+                    A title for the plot. Defaults to None.
+
+        Returns:
+            plt.Axes:
+                A matplotlib Axes object.
+
+![f83a1ef9-1851-4c4a-a7ea-888ea8ae907d](https://github.com/user-attachments/assets/be9382cd-1482-4c03-b863-6667e2763e4c)
+
+```python
+from ladybug.epw import EPW 
+from ladybugtools_toolkit.wind import Wind
+epw_path = r" Paste path to epw file inside quotation marks "
+epw = EPW(epw_path)
+wind = Wind.from_epw(epw)
+wind.plot_windmatrix()
+```
+
+Create a histogram showing wind speed frequency.
+
+        Args:
+            ax (plt.Axes, optional):
+                The axes to plot this chart on. Defaults to None.
+            speed_bins (list[float], optional):
+                The wind speed bins to use for the histogram. These bins are right inclusive.
+            percentiles (tuple[float], optional):
+                The percentiles to plot. Defaults to (0.5, 0.95).
+            function (str, optional):
+                The function to use. Either "pdf" or "cdf". Defaults to "pdf".
+            ylim (tuple[float], optional):
+                The y-axis limits. Defaults to None.
+
+        Returns:
+            plt.Axes: The axes object.
+
+![0ef02666-26b1-4ab0-967e-e3a43db5d49b](https://github.com/user-attachments/assets/a838df21-ab2f-4265-a504-838cbb7af053)
+
+```python
+from ladybug.epw import EPW 
+from ladybugtools_toolkit.wind import Wind
+epw_path = r" Paste path to epw file inside quotation marks "
+epw = EPW(epw_path)
+wind = Wind.from_epw(epw)
+wind.plot_densityfunction()
+```
+
+Create a wind rose showing wind speed and direction frequency.
+
+        Args:
+            ax (plt.Axes, optional):
+                The axes to plot this chart on. Defaults to None.
+            directions (int, optional):
+                The number of directions to use. Defaults to 36.
+            other_data (list[float], optional):
+                A list of other data to bin by direction.
+                If None, then wind speed will be used.
+            other_bins (list[float]):
+                The other data bins to use for the histogram. These bins are right inclusive.
+                If other data is None, then the default Beaufort bins will be used,
+                otherwise 11 evenly spaced bins will be used.
+            colors: (str | tuple[float] | Colormap, optional):
+                A list of colors to use for the other bins. May also be a colormap.
+                Defaults to the colors used for Beaufort wind comfort categories.
+            title (str, optional):
+                title to display above the plot. Defaults to the source of this wind object.
+            legend (bool, optional):
+                Set to False to remove the legend. Defaults to True.
+            ylim (tuple[float], optional):
+                The y-axis limits. Defaults to None.
+            label (bool, optional):
+                Set to False to remove the bin labels. Defaults to False.
+
+        Returns:
+            plt.Axes: The axes object.
+
+![8013e1f3-3b1d-47a5-8c45-b062ed86742e](https://github.com/user-attachments/assets/5e359150-5f3f-481e-acb1-cc449167f20c)
+
+```python
+from ladybug.epw import EPW 
+from ladybugtools_toolkit.wind import Wind
+epw_path = r" Paste path to epw file inside quotation marks "
+epw = EPW(epw_path)
+wind = Wind.from_epw(epw)
+wind.plot_windrose()
+```
+
+Plot a 2D-histogram for a collection of wind speeds and directions.
+
+        Args:
+            ax (plt.Axes, optional):
+                The axis to plot results on. Defaults to None.
+            directions (int, optional):
+                The number of directions to use. Defaults to 36.
+            other_data (list[float], optional):
+                A list of other data to bin by direction. If None, then wind speed will be used.
+            other_bins (list[float]):
+                The other data bins to use for the histogram. These bins are right inclusive.
+            density (bool, optional):
+                If True, then return the probability density function. Defaults to False.
+            cmap (str | Colormap, optional):
+                The colormap to use. Defaults to "YlGnBu".
+            show_values (bool, optional):
+                Whether to show values in the cells. Defaults to True.
+            vmin (float, optional):
+                The minimum value for the colormap. Defaults to None.
+            vmax (float, optional):
+                The maximum value for the colormap. Defaults to None.
+
+        Returns:
+            plt.Axes:
+                A matplotlib Axes object.
+
+![061c7f2a-3833-4da2-a54e-93f28e5f0d5c](https://github.com/user-attachments/assets/781665b2-4945-4e61-814f-02c2eff238c6)
+
+```python
+from ladybug.epw import EPW 
+from ladybugtools_toolkit.wind import Wind
+epw_path = r"C:\Users\msandmer\OneDrive - Buro Happold\Desktop\downloaded epw\SWE_ST_Stockholm.Arlanda.AP.024600_TMYx.epw"
+epw = EPW(epw_path)
+wind = Wind.from_epw(epw)
+wind.plot_windhistogram()
 ```
