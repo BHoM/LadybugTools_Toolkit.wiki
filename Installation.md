@@ -19,6 +19,6 @@ You can find the BHoM component by pressing `ctrl+shift+B` and typing the follow
 
 Turn the boolean to true and wait for the install to complete.
 
-<img width="1082" height="526" alt="image" src="https://github.com/user-attachments/assets/384dfc91-13b8-4be9-98b2-93ac4bd68e9f" />
+<img alt="Grasshopper script showing installation of LBT Python environment." src="https://github.com/user-attachments/assets/384dfc91-13b8-4be9-98b2-93ac4bd68e9f" />
 
 
