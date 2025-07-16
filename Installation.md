@@ -19,7 +19,7 @@ Running this method will, if necessary, install the base BHoM Python environment
 
 Ensuring you have the most recent BHoM installation. Open grasshopper and replicate the following image. 
 
-You can find the BHoM component by pressing `ctrl+shift+B" and typing the following:
+You can find the BHoM component by pressing `ctrl+shift+B` and typing the following:
 
 ```BH.Engine.LadybugTools.Compute.InstallPythonEnv_LBT```
 
