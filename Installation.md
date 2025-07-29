@@ -4,7 +4,7 @@ The Python extensions provided here aim to simplify several workflows integratin
 
 # Step 1: Install prerequisites
 You must have the following installed in order for this toolkits Python environment installation to work fully:
-- [Pollination 1.4.6](https://www.pollination.cloud/grasshopper-plugin)
+- [Pollination 1.46.0](https://www.pollination.cloud/grasshopper-plugin)
 - The latest release of the BHoM. 
 
 # Step 2: Install LadybugTools_Toolkit Python environment
